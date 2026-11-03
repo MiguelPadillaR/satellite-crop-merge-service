@@ -66,6 +66,7 @@ def download_crop_sentinelhub(
     else:
         # Retrieve bands for all spectral indices
         subkey = ""
+        print("product_key\t", product_key)
         spectral_indices = PRODUCT_TYPE_FILE_IDS.get(product_key, None).get(
             subkey, None
         )
@@ -224,6 +225,8 @@ def _crop_monthly_timeseries(
                                 out_meta=single_band_meta,
                             )
                         )
+                        del single_band_data
+                        del single_band_meta
                 else:
                     product_prefix = (
                         os.path.join("indices", product_key)
@@ -248,6 +251,8 @@ def _crop_monthly_timeseries(
                             out_meta=cropped_meta,
                         )
                     )
+                    del cropped_data
+                    del cropped_meta
 
         except Exception as e:
             logger.error(

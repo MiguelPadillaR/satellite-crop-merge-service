@@ -332,6 +332,8 @@ def get_sentinel_composites_data(
                             minio_client,
                             minio_bucket,
                         )
+                        del  out_image
+                        del out_meta
                     else:
                         logger.debug(f"Skipping: {os.path.basename(obj.object_name)}")
                         continue

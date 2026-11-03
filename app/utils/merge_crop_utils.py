@@ -137,6 +137,9 @@ def process_merge_crop(
         logger.error(ex)
         raise ex
     finally:
+        del out_image
+        del out_meta
+        
         # Close datasets and remove files
         for ds in datasets:
             ds.close()

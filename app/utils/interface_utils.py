@@ -5,7 +5,6 @@ import pandas as pd
 
 from branca.element import Element
 from folium.plugins import Draw
-from pathlib import Path
 from structlog import getLogger
 
 from config.config import ASSETS_DIR, MULTILANGUAGE_FILEPATH, get_draw_map_custom_script
